@@ -374,6 +374,48 @@ footer a:hover { color: var(--ink); }
   .rv { opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
 }
+
+/* 휴대폰 */
+.only-m { display: none; }
+@media (max-width: 640px) {
+  .only-m { display: block; }
+  .seg#tabs, .seg#scn { display: grid; width: 100%; }
+  .seg#tabs { grid-template-columns: repeat(3, 1fr); }
+  .seg#scn { grid-template-columns: repeat(3, 1fr); }
+  .seg#tabs button, .seg#scn button { padding: 8px 4px; font-size: 13px; text-align: center; }
+  .seg#scn button { white-space: normal; line-height: 1.3; }
+  .app-bar #say { font-size: 13.5px; }
+  .frame { aspect-ratio: 6 / 5; transform: none; border-radius: 14px; }
+  .frame video { object-position: 82% 0; }
+  .dcount { font-size: 56px; }
+  .cal-side { padding: 20px; }
+  .left-list { padding-top: 18px; }
+  .pane { height: 290px; padding: 16px; }
+  .pipe .mid { height: auto; min-height: 0; display: grid; grid-template-columns: 60px 1fr; grid-template-rows: auto auto 1fr; column-gap: 14px; row-gap: 8px; align-items: start; padding: 4px 2px; height: 176px; }
+  .mid .pane-h { grid-column: 1 / -1; }
+  .mid .tp-think { grid-column: 1; grid-row: 2 / 4; width: 60px; }
+  .mid .tp-char { width: 60px; height: 60px; }
+  .mid .st { grid-column: 2; text-align: left; min-height: 0; }
+  .mid .calls { grid-column: 2; }
+  .call { padding: 5px 9px; }
+  .cmp-scroll { overflow: visible; padding: 18px 0 20px; margin: 40px 0 0; }
+  .cmp2 { min-width: 0; grid-template-columns: minmax(0, 1fr) 40px 40px 40px 54px; padding: 0 12px 0 16px; border-radius: 22px; }
+  .us-bg { margin: -14px 0; border-radius: 18px; }
+  .cmp2 .hd { padding: 20px 0 14px; align-items: center; gap: 4px; }
+  .cmp2 .hd.us { padding-left: 0; }
+  .cmp2 .hd .logo { width: 26px; height: 26px; margin-bottom: 0; }
+  .cmp2 .hd .logo.kakao { clip-path: inset(0 round 7px); }
+  .cmp2 .hd b { display: none; }
+  .cmp2 .hd.us b { display: block; font-size: 11px; white-space: nowrap; }
+  .cmp2 .hd.us b { color: var(--blue); }
+  .cmp2 .hd .us-logo { width: 26px; height: 26px; margin-bottom: 0; } .cmp2 .hd .us-logo .tp-char { width: 26px; height: 26px; }
+  .cmp2 .rl { padding: 15px 8px 15px 0; font-size: 13.5px; }
+  .cmp2 .c, .cmp2 .c.us { padding: 15px 0; justify-content: center; }
+  .cmp2 .c span { display: none; }
+  .legend { flex-wrap: wrap; }
+  .inst { padding: 22px; }
+  .m-note { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--blue-soft); color: var(--ink-2); font-size: 14px; }
+}
 </style>
 </head>
 <body>
@@ -639,6 +681,7 @@ footer a:hover { color: var(--ink); }
       <div class="sh rv">
         <h2>맥에 설치하고<br>링크 하나 보내면 시작</h2>
         <p>무료예요. 카카오나 구글 계정으로 로그인해요.</p>
+        <p class="only-m m-note">팀플릿은 맥 앱이라 휴대폰에서는 설치할 수 없어요. 맥에서 teamplit.github.io 를 열어 주세요.</p>
       </div>
       <div class="install">
         <div class="inst rv">
