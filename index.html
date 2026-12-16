@@ -135,17 +135,19 @@ h1 em { position: relative; padding-right: .34em; }
 .show { position: relative; }
 /* 앱 화면 */
 .show { margin-top: clamp(40px, 4vw, 52px); }
-.tabs { display: inline-flex; gap: 2px; padding: 3px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--line); }
+.tabs { display: inline-flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); }
 .tabs button { position: relative; padding: 6px 12px; border-radius: 7px; font-size: 13.5px; color: var(--sub); white-space: nowrap; transition: color .15s, background .15s; }
 .tabs button:hover { color: var(--ink); }
 .tabs button.on { background: var(--hover); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
-.screen-in { position: relative; }
-.prog { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: color-mix(in srgb, var(--ink) 10%, transparent); }
-.prog b { display: block; height: 100%; width: 0; background: var(--blue); }
-.prog i { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--panel); }
+.tabs-wrap { display: inline-block; }
+.prog { position: relative; display: block; height: 2px; margin-top: 8px; border-radius: 2px; overflow: hidden; pointer-events: none; background: var(--line-2); }
+.prog b { position: absolute; inset: 0; transform-origin: left; transform: scaleX(0); background: var(--blue); will-change: transform; }
 .screen { margin-top: 16px; padding: 10px; border-radius: 18px; background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--line); }
 .screen-in { border-radius: 10px; overflow: hidden; aspect-ratio: 1440 / 900; background: var(--panel); box-shadow: 0 0 0 1px var(--line-2); }
 .screen video, .screen img { width: 100%; height: 100%; object-fit: cover; }
+.screen-in { position: relative; }
+.screen-in video { position: absolute; inset: 0; opacity: 0; transition: opacity .35s ease; }
+.screen-in video.on { opacity: 1; }
 
 /* 구역 */
 section { margin-top: clamp(56px, 5.5vw, 72px); padding-top: clamp(56px, 5.5vw, 72px); }
@@ -270,10 +272,10 @@ footer a:hover { color: var(--ink); }
 @media (max-width: 640px) {
   .wrap { padding: 0 20px; }
   section > .wrap::before { left: 20px; right: 20px; }
+  .tabs-wrap { display: block; }
   .tabs { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
   .screen { padding: 6px; border-radius: 14px; }
-  .screen-in { aspect-ratio: 5 / 4; border-radius: 9px; }
-  .screen video, .screen img { object-position: 100% 0; }
+  .screen-in { border-radius: 8px; }
   .head p { font-size: 16px; }
   .m-note { display: block; }
   table { min-width: 0; }
@@ -340,6 +342,7 @@ footer a:hover { color: var(--ink); }
 
       <div class="show">
         <div class="waves" aria-hidden="true"><div class="wave w0"></div><div class="wave w1"></div><div class="wave w2"></div></div>
+        <div class="tabs-wrap">
         <div class="tabs" id="tabs" role="tablist">
           <button class="on" data-v="home">홈</button>
           <button data-v="notice">공지</button>
@@ -348,7 +351,9 @@ footer a:hover { color: var(--ink); }
           <button data-v="my">내 공간</button>
           <button data-v="ai">AI 연결</button>
         </div>
-        <div class="screen"><div class="screen-in"><video id="appVideo" muted playsinline preload="auto" aria-label="팀플릿 앱 화면 녹화"></video><div class="prog" id="prog"><b></b></div></div></div>
+        <span class="prog" id="prog"><b></b></span>
+        </div>
+        <div class="screen"><div class="screen-in"><video id="appVideo" muted playsinline preload="auto" aria-label="팀플릿 앱 화면 녹화"></video></div></div>
       </div>
     </div>
   </div>
@@ -516,24 +521,43 @@ footer a:hover { color: var(--ink); }
   const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }), { threshold: .15 });
   $$('.rv').forEach(el => seen.observe(el));
 
-  // 첫 화면 녹화: 탭마다 영상, 끝나면 다음 탭으로
-  const video = $('#appVideo');
+  // 첫 화면 녹화: 영상 두 개를 번갈아 쓴다. 다음 영상을 미리 받아 두었다가 끝나는 순간 겹쳐 바꾼다
+  const screenIn = $('#appVideo').parentElement;
+  const vids = [$('#appVideo'), $('#appVideo').cloneNode()];
+  vids[1].removeAttribute('id');
+  screenIn.appendChild(vids[1]);
   const tabs = $$('#tabs button');
   const prog = $('#prog'), bar = prog.querySelector('b');
-  for (let k = 1; k < tabs.length; k++) prog.insertAdjacentHTML('beforeend', `<i style="left:calc(${k / tabs.length * 100}% - 1px)"></i>`);
-  let vi = 0, visible = false;
-  const load = (i, play) => {
-    vi = i;
-    tabs.forEach((x, k) => x.classList.toggle('on', k === i)); bar.style.width = (i / tabs.length * 100) + '%';
-    const name = tabs[i].dataset.v;
-    video.poster = vdir() + name + '.jpg';
-    video.src = vdir() + name + '.mp4';
-    if (play && visible && !reduce) video.play().catch(() => {});
+  let vi = 0, front = 0, visible = false;
+  const N = tabs.length, next = (i) => (i + 1) % N;
+  const put = (el, i) => { el.dataset.i = i; el.poster = vdir() + tabs[i].dataset.v + '.jpg'; el.src = vdir() + tabs[i].dataset.v + '.mp4'; el.load(); };
+  const mark = (i) => { vi = i; tabs.forEach((x, k) => x.classList.toggle('on', k === i)); };
+  const show = (k) => { front = k; vids[k].classList.add('on'); vids[1 - k].classList.remove('on'); };
+  const play = (el) => { if (visible && !reduce) el.play().catch(() => {}); };
+  const load = (i, go, at = 0) => {
+    mark(i);
+    const el = vids[front];
+    put(el, i);
+    if (at) el.addEventListener('loadedmetadata', () => { el.currentTime = at; }, { once: true });
+    vids[1 - front].pause();
+    put(vids[1 - front], next(i));
+    if (go) play(el);
   };
   tabs.forEach((b, i) => b.addEventListener('click', () => load(i, true)));
-  video.addEventListener('timeupdate', () => { if (video.duration) bar.style.width = ((vi + video.currentTime / video.duration) / tabs.length * 100) + '%'; });
-  video.addEventListener('ended', () => setTimeout(() => load((vi + 1) % tabs.length, true), 600));
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (reduce) return; visible ? video.play().catch(() => {}) : video.pause(); }, { threshold: .3 }).observe(video);
+  vids.forEach((el, k) => el.addEventListener('ended', () => {
+    if (k !== front) return;
+    const back = vids[1 - k], i = next(vi);
+    if (+back.dataset.i !== i) put(back, i);
+    back.currentTime = 0;
+    play(back);
+    mark(i);
+    show(1 - k);
+    setTimeout(() => { if (front !== k) put(el, next(i)); }, 500);
+  }));
+  const tick = () => { const el = vids[front]; if (el.duration) bar.style.transform = `scaleX(${(vi + Math.min(1, el.currentTime / el.duration)) / N})`; requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (reduce) return; visible ? vids[front].play().catch(() => {}) : vids[front].pause(); }, { threshold: .1 }).observe(screenIn);
+  show(0);
   load(0, false);
 
   // 기능: 탭마다 글과 화면
@@ -569,9 +593,8 @@ footer a:hover { color: var(--ink); }
     const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
     root.dataset.theme = t;
     try { localStorage.setItem('theme', t); } catch (e) {}
-    const at = video.currentTime, playing = !video.paused;
-    load(vi, false);
-    video.addEventListener('loadedmetadata', () => { video.currentTime = at; if (playing) video.play().catch(() => {}); }, { once: true });
+    const cur = vids[front], at = cur.currentTime, playing = !cur.paused;
+    load(vi, playing, at);
     fimg.src = vdir() + F[fi].v + '.jpg';
     shots();
   });
