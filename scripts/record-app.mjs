@@ -3,6 +3,7 @@
 // 준비: npm install (playwright-core), ffmpeg, Google Chrome
 //       python3 scripts/build-app.py 로 app/index.html 을 먼저 만든다
 // 실행: node scripts/record-app.mjs [장면 이름...]
+//       다크 화면은 python3 scripts/build-dark.py 뒤에 THEME=dark node scripts/record-app.mjs
 // 결과: assets/video/<장면>.mp4, assets/video/<장면>.jpg (첫 화면)
 import { chromium } from 'playwright-core';
 import { execFileSync } from 'node:child_process';
@@ -13,7 +14,8 @@ import { join, dirname, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const outDir = join(root, 'assets', 'video');
+const DARK = process.env.THEME === 'dark';
+const outDir = DARK ? join(root, 'assets', 'video', 'dark') : join(root, 'assets', 'video');
 const W = 1440, H = 900, SCALE = 2;
 const SPEED = 1.4; // 녹화한 것보다 빠르게 재생
 
@@ -29,7 +31,7 @@ const server = createServer(async (req, res) => {
   } catch { res.writeHead(404); res.end(); }
 }).listen(0, '127.0.0.1');
 await new Promise(r => server.once('listening', r));
-const base = `http://127.0.0.1:${server.address().port}/app/index.html`;
+const base = `http://127.0.0.1:${server.address().port}/app/${DARK ? 'dark' : 'index'}.html`;
 
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
