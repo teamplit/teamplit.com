@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내려받기 - 팀플릿</title>
+<script>(() => { let t = null; try { t = localStorage.getItem("theme"); } catch (e) {} if (t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; document.documentElement.dataset.theme = t; })();</script>
+<meta name="description" content="맥과 윈도우용 팀플릿을 무료로 내려받으세요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="팀플릿">
+<meta property="og:title" content="팀플릿 내려받기">
+<meta property="og:description" content="맥과 윈도우용 팀플릿을 무료로 내려받으세요.">
+<meta property="og:url" content="https://teamplit.github.io/download.html">
+<meta property="og:image" content="https://teamplit.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root {
+  --canvas: #FBFBFC; --card: #FFFFFF; --ink: #111827; --ink-2: #374151; --sub: #6B7280; --faint: #9CA3AF;
+  --line: #E8EBF0; --blue: #2F6BFF; --blue-deep: #1746D1; --blue-soft: #EAF0FF;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --shadow: 0 1px 2px rgba(17, 24, 39, .04), 0 12px 32px -16px rgba(17, 24, 39, .14);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { font-family: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", system-ui, sans-serif; background: var(--canvas); color: var(--ink); line-height: 1.6; word-break: keep-all; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.wrap { max-width: 1048px; margin: 0 auto; padding: 0 24px; }
+header { position: sticky; top: 0; z-index: 10; background: rgba(243, 245, 249, .85); backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px); }
+header .wrap { height: 64px; display: flex; align-items: center; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 17px; letter-spacing: -.02em; }
+.brand img { width: 24px; height: 24px; }
+.back { font-size: 14px; font-weight: 600; color: var(--sub); }
+.back:hover { color: var(--ink); }
+
+main { padding: 64px 0 120px; }
+h1 { font-size: clamp(36px, 5.4vw, 56px); line-height: 1.15; letter-spacing: -.05em; font-weight: 800; }
+.lead { margin-top: 16px; font-size: 17px; color: var(--ink-2); }
+
+.group { margin-top: 56px; }
+.group-h { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; letter-spacing: -.03em; }
+.group-h svg { width: 22px; height: 22px; }
+.group-h .here { font-size: 12.5px; font-weight: 700; color: var(--blue); background: var(--blue-soft); padding: 3px 9px; border-radius: 99px; letter-spacing: 0; display: none; }
+.group.mine .group-h .here { display: inline-block; }
+.cards { margin-top: 16px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.dl { display: flex; align-items: center; gap: 16px; background: var(--card); border-radius: 20px; box-shadow: var(--shadow); padding: 22px 22px 22px 24px; transition: box-shadow .15s, transform .15s; }
+.dl:hover { box-shadow: 0 0 0 2px var(--blue), var(--shadow); }
+.dl:active { transform: scale(.99); }
+.dl .ic { flex: none; width: 48px; height: 48px; border-radius: 14px; background: var(--canvas); display: grid; place-items: center; }
+.dl .ic svg { width: 24px; height: 24px; }
+.dl .t { flex: 1; min-width: 0; }
+.dl b { display: block; font-size: 17px; letter-spacing: -.02em; }
+.dl small { display: block; margin-top: 2px; font-size: 14px; color: var(--sub); }
+.dl .go { flex: none; height: 40px; padding: 0 16px; border-radius: 11px; background: var(--blue); color: #fff; font-size: 14.5px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+.dl:hover .go { background: #2259E8; }
+.dl .go svg { width: 15px; height: 15px; }
+
+.steps { margin-top: 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.box { background: var(--card); border-radius: 24px; box-shadow: var(--shadow); padding: 28px; }
+.box h2 { font-size: 19px; letter-spacing: -.03em; display: flex; align-items: center; gap: 9px; }
+.box h2 svg { width: 20px; height: 20px; }
+.box ol { margin-top: 16px; list-style: none; counter-reset: o; display: flex; flex-direction: column; gap: 10px; font-size: 15px; color: var(--ink-2); }
+.box ol li { counter-increment: o; display: flex; gap: 10px; }
+.box ol li::before { content: counter(o); flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--canvas); color: var(--sub); font-size: 12px; font-weight: 700; display: grid; place-items: center; margin-top: 1px; }
+.box p { margin-top: 10px; font-size: 14.5px; color: var(--sub); }
+.box code, .fine code { font-family: var(--mono); font-size: 12.5px; }
+
+.code { position: relative; margin-top: 14px; background: #0F1525; color: #D5DBE6; border-radius: 14px; padding: 16px 18px; font-family: var(--mono); font-size: 12.5px; line-height: 1.75; white-space: pre; overflow-x: auto; }
+.code .pr { color: #5E687C; user-select: none; }
+.copy { position: absolute; top: 9px; right: 9px; font-family: "Pretendard Variable", Pretendard, sans-serif; font-size: 12px; font-weight: 600; color: #A9B2C3; padding: 5px 10px; border-radius: 7px; background: rgba(255, 255, 255, .08); }
+.copy:hover { color: #fff; }
+
+.all { margin-top: 40px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 22px 26px; border-radius: 20px; background: var(--blue-soft); }
+.all p { font-size: 15px; color: var(--ink-2); }
+.all a { font-size: 14.5px; font-weight: 700; color: var(--blue); }
+.all a:hover { text-decoration: underline; }
+.need { margin-top: 18px; font-size: 13.5px; color: var(--faint); }
+
+.m-note { display: none; margin-top: 18px; padding: 12px 14px; border-radius: 12px; background: var(--blue-soft); color: var(--ink-2); font-size: 14px; }
+
+footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 13.5px; color: var(--sub); }
+footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+footer nav { display: flex; gap: 18px; }
+footer a:hover { color: var(--ink); }
+
+.toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); background: #111827; color: #fff; font-size: 14px; font-weight: 600; padding: 10px 16px; border-radius: 12px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 760px) {
+  main { padding-top: 40px; }
+  .cards, .steps { grid-template-columns: 1fr; }
+  .dl { padding: 18px; gap: 14px; }
+  .dl .ic { width: 42px; height: 42px; }
+  .dl .go { padding: 0 13px; }
+  .box { padding: 22px; }
+  .m-note { display: block; }
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #08090A; --card: #0E0F11; --ink: #F4F5F7; --ink-2: #C3C8D1; --sub: #8A919D; --faint: #5E6571;
+  --line: rgba(255, 255, 255, .08); --blue: #3D7BFF; --blue-soft: rgba(61, 123, 255, .14);
+  --shadow: 0 0 0 1px rgba(255, 255, 255, .08);
+}
+[data-theme="dark"] header { background: rgba(8, 9, 11, .72); border-bottom: 1px solid var(--line); }
+[data-theme="dark"] .code { background: #0B0D11; box-shadow: inset 0 0 0 1px var(--line); }
+[data-theme="dark"] .all a, [data-theme="dark"] .mail, [data-theme="dark"] .toc a:hover { color: #8FB0FF; }
+[data-theme="dark"] th { background: rgba(255, 255, 255, .03); }
+[data-theme="dark"] .toast { background: #fff; color: #0A0B0D; }
+[data-theme="dark"] .dl:hover { box-shadow: 0 0 0 2px var(--blue); }
+
+/* 글씨 얇게, 선 위주 */
+h1 { font-weight: 500 !important; letter-spacing: -.045em !important; }
+h2, .group-h, .dl b, .box h2, .brand { font-weight: 500 !important; }
+.dl .go, .all a, .copy, .back { font-weight: 500 !important; }
+td:first-child, th { font-weight: 500 !important; }
+.dl, .box, .toc, .tbl { box-shadow: 0 0 0 1px var(--line) !important; border-radius: 16px !important; }
+.dl:hover { box-shadow: 0 0 0 1.5px var(--blue) !important; }
+header { border-bottom: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="apple" viewBox="0 0 24 24"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.1-1.2 2.9-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-4zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></symbol>
+  <symbol id="win" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5.1 10.4 4v7.1H3zm8.3-1.2L21 2.5v8.6h-9.7zM3 12.9h7.4V20L3 18.9zm8.3 0H21v8.6l-9.7-1.4z"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m-5-5 5 5 5-5M5 20h14"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/favicon.svg" alt="">팀플릿</a>
+    <a class="back" href="./">처음으로</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1>어떤 컴퓨터든<br>팀플릿으로 같이</h1>
+    <p class="lead">무료예요. 맥과 윈도우 사용자가 한 프로젝트에 같이 들어와도 돼요.</p>
+    <p class="m-note">팀플릿은 컴퓨터 앱이라 휴대폰에서는 설치할 수 없어요. 맥이나 윈도우 컴퓨터에서 이 페이지를 열어 주세요.</p>
+
+    <section class="group" id="mac" data-os="mac">
+      <div class="group-h"><svg><use href="#apple"/></svg>macOS<span class="here">이 컴퓨터</span></div>
+      <div class="cards">
+        <a class="dl" data-file="mac-arm" href="https://github.com/teamplit/homebrew-teamplit/releases/latest">
+          <span class="ic"><svg><use href="#apple"/></svg></span>
+          <span class="t"><b>Apple 실리콘</b><small>M1 이후 맥, .dmg</small></span>
+          <span class="go"><svg><use href="#down"/></svg>내려받기</span>
+        </a>
+        <a class="dl" data-file="mac-intel" href="https://github.com/teamplit/homebrew-teamplit/releases/latest">
+          <span class="ic"><svg><use href="#apple"/></svg></span>
+          <span class="t"><b>Intel</b><small>Intel 칩 맥, .dmg</small></span>
+          <span class="go"><svg><use href="#down"/></svg>내려받기</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="group" id="windows" data-os="windows">
+      <div class="group-h"><svg><use href="#win"/></svg>Windows<span class="here">이 컴퓨터</span></div>
+      <div class="cards">
+        <a class="dl" data-file="win-x64" href="https://github.com/teamplit/homebrew-teamplit/releases/latest">
+          <span class="ic"><svg><use href="#win"/></svg></span>
+          <span class="t"><b>Windows 10, 11</b><small>64비트 설치 파일, .exe</small></span>
+          <span class="go"><svg><use href="#down"/></svg>내려받기</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="steps">
+      <div class="box">
+        <h2><svg><use href="#apple"/></svg>맥에 설치하기</h2>
+        <ol>
+          <li>설치 파일(.dmg)을 열어요.</li>
+          <li>팀플릿을 응용 프로그램 폴더로 끌어다 놓아요.</li>
+          <li>처음 한 번은 시스템 설정 &gt; 개인정보 보호 및 보안에서 "그래도 열기"를 눌러요.</li>
+        </ol>
+        <p>내 맥이 어떤 칩인지는 왼쪽 위 Apple 메뉴 &gt; 이 Mac에 관하여에서 볼 수 있어요.</p>
+        <p style="margin-top:18px;color:var(--ink-2);font-weight:600">터미널이 편하다면 Homebrew로</p>
+<div class="code"><button class="copy" data-copy="brew tap teamplit/teamplit&#10;brew install --cask teamplit">복사</button><span class="pr">$ </span>brew tap teamplit/teamplit
+<span class="pr">$ </span>brew install --cask teamplit</div>
+        <p>업데이트는 <code>brew upgrade --cask teamplit</code></p>
+      </div>
+      <div class="box">
+        <h2><svg><use href="#win"/></svg>윈도우에 설치하기</h2>
+        <ol>
+          <li>설치 파일(.exe)을 실행해요.</li>
+          <li>"Windows의 PC 보호" 창이 뜨면 추가 정보 &gt; 실행을 눌러요.</li>
+          <li>설치가 끝나면 시작 메뉴에서 팀플릿을 열어요.</li>
+        </ol>
+        <p>관리자 권한 없이 내 계정에만 설치돼요. 창을 닫아도 작업 표시줄 알림 영역에 남아 알림을 받아요.</p>
+      </div>
+    </div>
+
+    <div class="all">
+      <p>지난 버전과 바뀐 점은 GitHub에서 볼 수 있어요.</p>
+      <a href="https://github.com/teamplit/homebrew-teamplit/releases">모든 버전 보기</a>
+    </div>
+    <p class="need">윈도우는 10 이상에서 돼요. 로그인은 카카오나 구글 계정으로 해요.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>팀플릿</span>
+    <nav>
+      <a href="privacy.html">개인정보 처리방침</a>
+      <a href="https://github.com/teamplit">GitHub</a>
+    </nav>
+  </div>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  // 이 컴퓨터에 맞는 묶음을 먼저 보여 준다
+  const ua = navigator.userAgent;
+  const phone = /iPhone|iPad|Android/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const os = phone ? '' : /Windows/i.test(ua) ? 'windows' : /Macintosh/i.test(ua) ? 'mac' : '';
+  if (os) {
+    const mine = document.querySelector(`.group[data-os="${os}"]`);
+    mine.classList.add('mine');
+    if (os === 'windows') mine.parentNode.insertBefore(mine, document.querySelector('.group[data-os="mac"]'));
+  }
+
+  const toast = document.getElementById('toast');
+  let tt;
+  const say = (m) => { toast.textContent = m; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), 1500); };
+  document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', () =>
+    navigator.clipboard.writeText(b.dataset.copy).then(() => say('복사했어요'), () => say('복사하지 못했어요'))));
+})();
+</script>
+</body>
+</html>

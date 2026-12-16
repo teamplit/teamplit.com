@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>개인정보 처리방침 - 팀플릿</title>
+<script>(() => { let t = null; try { t = localStorage.getItem("theme"); } catch (e) {} if (t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; document.documentElement.dataset.theme = t; })();</script>
 <meta name="description" content="팀플릿이 어떤 정보를 받고, 어디에 쓰고, 언제 지우는지 적었어요.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="팀플릿">
@@ -19,7 +20,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root {
-  --canvas: #F3F5F9; --card: #FFFFFF; --ink: #111827; --ink-2: #374151; --sub: #6B7280; --faint: #9CA3AF;
+  --canvas: #FBFBFC; --card: #FFFFFF; --ink: #111827; --ink-2: #374151; --sub: #6B7280; --faint: #9CA3AF;
   --line: #E8EBF0; --blue: #2F6BFF; --blue-soft: #EAF0FF;
   --shadow: 0 1px 2px rgba(17, 24, 39, .04), 0 12px 32px -16px rgba(17, 24, 39, .14);
 }
@@ -63,6 +64,28 @@ footer .wrap { max-width: 1048px; display: flex; justify-content: space-between;
   th, td { padding: 11px 12px; }
   td:first-child { white-space: normal; }
 }
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #08090A; --card: #0E0F11; --ink: #F4F5F7; --ink-2: #C3C8D1; --sub: #8A919D; --faint: #5E6571;
+  --line: rgba(255, 255, 255, .08); --blue: #3D7BFF; --blue-soft: rgba(61, 123, 255, .14);
+  --shadow: 0 0 0 1px rgba(255, 255, 255, .08);
+}
+[data-theme="dark"] header { background: rgba(8, 9, 11, .72); border-bottom: 1px solid var(--line); }
+[data-theme="dark"] .code { background: #0B0D11; box-shadow: inset 0 0 0 1px var(--line); }
+[data-theme="dark"] .all a, [data-theme="dark"] .mail, [data-theme="dark"] .toc a:hover { color: #8FB0FF; }
+[data-theme="dark"] th { background: rgba(255, 255, 255, .03); }
+[data-theme="dark"] .toast { background: #fff; color: #0A0B0D; }
+[data-theme="dark"] .dl:hover { box-shadow: 0 0 0 2px var(--blue); }
+
+/* 글씨 얇게, 선 위주 */
+h1 { font-weight: 500 !important; letter-spacing: -.045em !important; }
+h2, .group-h, .dl b, .box h2, .brand { font-weight: 500 !important; }
+.dl .go, .all a, .copy, .back { font-weight: 500 !important; }
+td:first-child, th { font-weight: 500 !important; }
+.dl, .box, .toc, .tbl { box-shadow: 0 0 0 1px var(--line) !important; border-radius: 16px !important; }
+.dl:hover { box-shadow: 0 0 0 1.5px var(--blue) !important; }
+header { border-bottom: 1px solid var(--line); }
 </style>
 </head>
 <body>
